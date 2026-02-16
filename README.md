@@ -1,97 +1,143 @@
-This is a new [**React Native**](https://reactnative.dev) project, bootstrapped using [`@react-native-community/cli`](https://github.com/react-native-community/cli).
+# MetalsSim — Live Metals Price Tracker
 
-# Getting Started
+A production-quality React Native CLI mobile app that displays live (mock) prices for **Gold**, **Silver**, **Platinum**, and **Palladium**. Built as a fintech-grade feature prototype with professional dark UI and real-world error handling.
 
-> **Note**: Make sure you have completed the [Set Up Your Environment](https://reactnative.dev/docs/set-up-your-environment) guide before proceeding.
+---
 
-## Step 1: Start Metro
+## 📱 App Overview
 
-First, you will need to run **Metro**, the JavaScript build tool for React Native.
+| Screen | Description |
+|--------|-------------|
+| **Home (Metals Dashboard)** | Displays four metal cards with current 24K prices, last-updated timestamps, and shimmer skeleton loaders. Tap a card to view details. |
+| **Detail Screen** | Shows metal's current price, previous open/close, and date/time. Includes loading and error states with a Retry button. |
 
-To start the Metro dev server, run the following command from the root of your React Native project:
+### Key Features
+- Mock API with **simulated 1–2 second network delay**
+- **10–15% random error rate** to test error handling UI
+- **Skeleton shimmer loaders** (not spinners)
+- **Pull-to-refresh** on the home screen
+- Dark blue/teal background with **gold accent** design language
+- Fully typed with **TypeScript**
 
-```sh
-# Using npm
-npm start
+---
 
-# OR using Yarn
-yarn start
+## 🛠 Tech Stack
+
+| Technology | Purpose |
+|------------|---------|
+| React Native CLI | Core framework (latest stable) |
+| TypeScript | Type safety |
+| React Navigation (Stack) | Screen navigation |
+| Functional Components + Hooks | Component architecture |
+| Animated API | Shimmer/skeleton loaders |
+
+No heavy state libraries (Redux, MobX) are used. State is managed via React's built-in `useState` and `useEffect`.
+
+---
+
+## 📂 Folder Structure
+
+```
+src/
+  App.tsx                  # App entry (NavigationContainer)
+  components/
+    index.ts               # Barrel exports
+    MetalCard.tsx           # Metal price card with gold accent
+    PriceLoader.tsx         # Animated skeleton/shimmer loader
+    ErrorView.tsx           # Error display with retry button
+  screens/
+    index.ts               # Barrel exports
+    HomeScreen.tsx          # Dashboard with 4 metal cards
+    DetailScreen.tsx        # Detailed metal price view
+  navigation/
+    index.ts               # Barrel exports
+    AppNavigator.tsx        # Stack navigator with typed params
+  services/
+    index.ts               # Barrel exports
+    metalsApi.ts            # Mock API with simulated delay & errors
+  constants/
+    index.ts               # Barrel exports
+    theme.ts                # Design tokens (colors, spacing, etc.)
 ```
 
-## Step 2: Build and run your app
+---
 
-With Metro running, open a new terminal window/pane from the root of your React Native project, and use one of the following commands to build and run your Android or iOS app:
+## 🚀 Setup & Run Instructions
 
-### Android
+### Prerequisites
+- Node.js ≥ 18
+- React Native CLI environment set up ([guide](https://reactnative.dev/docs/set-up-your-environment))
+- Android Studio (for Android) or Xcode (for iOS)
 
-```sh
-# Using npm
-npm run android
+### Install
 
-# OR using Yarn
-yarn android
+```bash
+npm install
 ```
 
-### iOS
+### Run on Android
 
-For iOS, remember to install CocoaPods dependencies (this only needs to be run on first clone or after updating native deps).
-
-The first time you create a new project, run the Ruby bundler to install CocoaPods itself:
-
-```sh
-bundle install
+```bash
+npx react-native run-android
 ```
 
-Then, and every time you update your native dependencies, run:
+### Run on iOS
 
-```sh
-bundle exec pod install
+```bash
+cd ios && pod install && cd ..
+npx react-native run-ios
 ```
 
-For more information, please visit [CocoaPods Getting Started guide](https://guides.cocoapods.org/using/getting-started.html).
+---
 
-```sh
-# Using npm
-npm run ios
+## 💡 Approach Summary
 
-# OR using Yarn
-yarn ios
-```
+1. **Architecture** — Clean separation of concerns: constants → services → components → screens → navigation. No over-engineering, no unnecessary abstraction layers.
 
-If everything is set up correctly, you should see your new app running in the Android Emulator, iOS Simulator, or your connected device.
+2. **Mock API** — `metalsApi.ts` generates realistic price data with small random variance around base prices. Network delay (1–2s) and random errors (10–15%) simulate production conditions.
 
-This is one way to run your app — you can also build it directly from Android Studio or Xcode.
+3. **UI Design** — Dark fintech theme (`#0A1628` background, `#D4A843` gold accent) with consistent spacing, rounded cards, and high-contrast typography. Cards use a gold left-border accent for visual hierarchy.
 
-## Step 3: Modify your app
+4. **Loading States** — Custom `PriceLoader` component uses React Native's `Animated` API for smooth shimmer/skeleton placeholders instead of generic spinners.
 
-Now that you have successfully run the app, let's make changes!
+5. **Error Handling** — Dedicated `ErrorView` component with retry capability. Errors are handled gracefully at both screen level, showing contextual messages.
 
-Open `App.tsx` in your text editor of choice and make some changes. When you save, your app will automatically update and reflect these changes — this is powered by [Fast Refresh](https://reactnative.dev/docs/fast-refresh).
+6. **Navigation** — Type-safe stack navigator using `RootStackParamList`. Detail screen receives metal name as route param and fetches fresh data.
 
-When you want to forcefully reload, for example to reset the state of your app, you can perform a full reload:
+---
 
-- **Android**: Press the <kbd>R</kbd> key twice or select **"Reload"** from the **Dev Menu**, accessed via <kbd>Ctrl</kbd> + <kbd>M</kbd> (Windows/Linux) or <kbd>Cmd ⌘</kbd> + <kbd>M</kbd> (macOS).
-- **iOS**: Press <kbd>R</kbd> in iOS Simulator.
+## 🧗 Challenges Faced
 
-## Congratulations! :tada:
+- **Skeleton loaders without third-party libs** — Built a custom shimmer animation using the `Animated` API with opacity looping, keeping the dependency footprint minimal.
+- **Realistic mock data** — Designed the API service to generate varying but realistic prices around known base values, making the demo feel authentic.
+- **Error state testing** — The random error injection (10–15%) required careful UX design to ensure the retry flow is smooth and non-disruptive.
 
-You've successfully run and modified your React Native App. :partying_face:
+---
 
-### Now what?
+## 🔮 Future Improvements
 
-- If you want to add this new React Native code to an existing application, check out the [Integration guide](https://reactnative.dev/docs/integration-with-existing-apps).
-- If you're curious to learn more about React Native, check out the [docs](https://reactnative.dev/docs/getting-started).
+- **Real API integration** — Connect to a live metals pricing API (e.g., Metals-API or GoldAPI).
+- **Price change indicators** — Show up/down arrows and percentage change vs. previous close.
+- **Price history charts** — Add sparkline or full chart using `react-native-svg`.
+- **Push notifications** — Alert users when prices cross configurable thresholds.
+- **Caching layer** — Cache last-known prices for offline viewing.
+- **Accessibility** — Improve screen reader support and dynamic font sizing.
 
-# Troubleshooting
+---
 
-If you're having issues getting the above steps to work, see the [Troubleshooting](https://reactnative.dev/docs/troubleshooting) page.
+## ⚠️ Non-Goals (Out of Scope)
 
-# Learn More
+These features are explicitly **not** part of this assignment:
 
-To learn more about React Native, take a look at the following resources:
+- Payment / Buy flow
+- GST calculation
+- Coupons / Discounts
+- SIP logic
+- Authentication
+- Backend server
 
-- [React Native Website](https://reactnative.dev) - learn more about React Native.
-- [Getting Started](https://reactnative.dev/docs/environment-setup) - an **overview** of React Native and how setup your environment.
-- [Learn the Basics](https://reactnative.dev/docs/getting-started) - a **guided tour** of the React Native **basics**.
-- [Blog](https://reactnative.dev/blog) - read the latest official React Native **Blog** posts.
-- [`@facebook/react-native`](https://github.com/facebook/react-native) - the Open Source; GitHub **repository** for React Native.
+---
+
+## 📄 License
+
+This project is for internship evaluation purposes.
